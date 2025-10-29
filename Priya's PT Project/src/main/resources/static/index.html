@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mood Movie Recommender</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <i class="fas fa-film"></i>
+                MoodFlix
+            </div>
+            <div class="nav-links">
+                <a href="#" class="nav-link active" data-page="home">Home</a>
+                <a href="#" class="nav-link" data-page="favorites">Favorites</a>
+                <a href="#" class="nav-link" data-page="about">About</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Home Page -->
+        <div id="home-page" class="page active">
+            <!-- Hero Section -->
+            <section class="hero">
+                <div class="hero-content">
+                    <h1>Find Movies That Match Your Mood</h1>
+                    <p>Discover perfect movie recommendations based on how you're feeling today</p>
+                </div>
+            </section>
+
+            <!-- Recently Released Carousel -->
+            <section class="recent-section">
+                <h2>Recently Released</h2>
+                <div class="carousel">
+                    <button class="carousel-btn prev-btn" onclick="moveCarousel(-1)">‹</button>
+                    <div class="carousel-container" id="recent-carousel"></div>
+                    <button class="carousel-btn next-btn" onclick="moveCarousel(1)">›</button>
+                </div>
+            </section>
+
+            <!-- Mood Selection -->
+            <section class="mood-section">
+                <h2>How are you feeling today?</h2>
+                <div class="mood-buttons">
+                    <button class="mood-btn happy" data-mood="Happy">
+                        <i class="fas fa-laugh"></i>
+                        Happy
+                    </button>
+                    <button class="mood-btn sad" data-mood="Sad">
+                        <i class="fas fa-sad-tear"></i>
+                        Sad
+                    </button>
+                    <button class="mood-btn romantic" data-mood="Romantic">
+                        <i class="fas fa-heart"></i>
+                        Romantic
+                    </button>
+                    <button class="mood-btn excited" data-mood="Excited">
+                        <i class="fas fa-bolt"></i>
+                        Excited
+                    </button>
+                    <button class="mood-btn scary" data-mood="Scary">
+                        <i class="fas fa-ghost"></i>
+                        Scary
+                    </button>
+                </div>
+            </section>
+
+            <!-- Search Section -->
+            <section class="search-section">
+                <h2>Search Movies</h2>
+                <div class="search-filters">
+                    <input type="text" id="title-search" placeholder="Search by title...">
+                    <input type="number" id="rating-search" placeholder="Min rating" min="0" max="10" step="0.1">
+                    <input type="number" id="year-search" placeholder="Year">
+                    <button id="search-btn" class="search-button">
+                        <i class="fas fa-search"></i> Search
+                    </button>
+                </div>
+            </section>
+
+            <!-- Advanced Search Section -->
+            <section class="search-section">
+                <h2>Advanced Search</h2>
+                <div class="advanced-filters">
+                    <input type="text" id="advanced-title-search" placeholder="Movie title...">
+                    <input type="text" id="advanced-genre-search" placeholder="Genre...">
+                    <select id="advanced-platform-search">
+                        <option value="">All Platforms</option>
+                        <option value="Netflix">Netflix</option>
+                        <option value="Amazon Prime">Amazon Prime</option>
+                        <option value="HBO Max">HBO Max</option>
+                        <option value="Disney+">Disney+</option>
+                    </select>
+                    <input type="number" id="advanced-min-rating" placeholder="Min rating" min="0" max="10" step="0.1">
+                    <input type="number" id="advanced-max-rating" placeholder="Max rating" min="0" max="10" step="0.1">
+                    <input type="number" id="advanced-min-year" placeholder="From year" min="1950" max="2024">
+                    <input type="number" id="advanced-max-year" placeholder="To year" min="1950" max="2024">
+                    <select id="advanced-mood-search">
+                        <option value="">All Moods</option>
+                        <option value="Happy">Happy</option>
+                        <option value="Sad">Sad</option>
+                        <option value="Romantic">Romantic</option>
+                        <option value="Excited">Excited</option>
+                        <option value="Scary">Scary</option>
+                    </select>
+                    <button id="advanced-search-btn" class="search-button">
+                        <i class="fas fa-search"></i> Advanced Search
+                    </button>
+                    <button id="reset-filters-btn" class="reset-button">
+                        <i class="fas fa-redo"></i> Reset
+                    </button>
+                </div>
+            </section>
+
+            <!-- Trailer Modal -->
+            <div id="trailer-modal" class="modal">
+                <div class="modal-content">
+                    <span class="close-btn">&times;</span>
+                    <iframe id="trailer-frame" width="100%" height="400" 
+                            frameborder="0" allowfullscreen></iframe>
+                </div>
+            </div>
+
+            <!-- Results Section -->
+            <section class="results-section">
+                <h2 id="results-title">Movie Recommendations</h2>
+                <div class="movies-grid" id="movies-grid"></div>
+            </section>
+        </div>
+
+        <!-- Favorites Page -->
+        <div id="favorites-page" class="page">
+            <section class="favorites-section">
+                <h2>Your Favorite Movies</h2>
+                <div class="movies-grid" id="favorites-grid"></div>
+                <p id="no-favorites" class="no-favorites">No favorite movies yet. Start adding some!</p>
+            </section>
+        </div>
+
+        <!-- About Page -->
+        <div id="about-page" class="page">
+            <section class="about-section">
+                <h2>About MoodFlix</h2>
+                <div class="about-content">
+                    <p>MoodFlix is a smart movie recommendation system that helps you discover films based on your current mood. Whether you're feeling happy, sad, romantic, excited, or in the mood for a scare, we've got you covered!</p>
+                    
+                    <h3>Features</h3>
+                    <ul>
+                        <li>Mood-based movie recommendations</li>
+                        <li>Advanced search and filtering</li>
+                        <li>Favorite movies collection</li>
+                        <li>Recently released movies</li>
+                        <li>Responsive design for all devices</li>
+                    </ul>
+
+                    <h3>How to Use</h3>
+                    <ol>
+                        <li>Select your current mood from the buttons above</li>
+                        <li>Browse through personalized recommendations</li>
+                        <li>Use the search filters to find specific movies</li>
+                        <li>Click the heart icon to add movies to your favorites</li>
+                        <li>View your favorite movies in the Favorites section</li>
+                    </ol>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
